@@ -1,9 +1,7 @@
 #!/bin/bash
 
-echo "=========================================="
 echo "  SERVER HEALTH CHECK: $(hostname)"
 echo "  Timestamp: $(date)"
-echo "=========================================="
 
 echo -e "\n[1] NGINX SERVICE STATUS"
 if systemctl is-active --quiet nginx; then
@@ -24,4 +22,3 @@ free -h | awk 'NR==1 || NR==2 {print $1, $2, $3, $4, $7}'
 echo -e "\n[5] TOP CPU PROCESSES"
 ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -n 4
 
-echo -e "\n=========================================="
